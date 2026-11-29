@@ -1,0 +1,234 @@
+---
+// The home page. Files in src/pages become pages on the site: this one is "/".
+// Astro runs this top part at build time, turns the data into HTML, and ships plain HTML to visitors.
+import Base from '../layouts/Base.astro';
+import MovePanel from '../components/MovePanel.astro';
+import { PRODUCT_MOVES, TALK_MOVES } from '../data/moves.js';
+import { PREP, BEATS, STYLES, FLOW, LIGHTS, GRADES, STRIPS } from '../data/sheet.js';
+import { ICON } from '../data/icons.js';
+
+const prepTotal = PREP.reduce((n, g) => n + g.items.length, 0);
+const TABS = [
+  { id: 'products', label: 'Product videos' },
+  { id: 'talk', label: 'Vlogs + tutorials' },
+  { id: 'look', label: 'Light + colour' },
+];
+---
+
+<Base
+  title="Sipat · the phone shot sheet"
+  description="Every camera move for phone creators, drawn twice: where the phone goes, and what lands in the 9:16 frame. Free, made for beginners."
+>
+  <!-- arrowheads for the drawings, shared by every SVG on the page -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <marker id="ah" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path class="mk" d="M0 0 L8 4 L0 8 z" /></marker>
+      <marker id="ahk" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path class="mkk" d="M0 0 L8 4 L0 8 z" /></marker>
+      <marker id="ahs" viewBox="0 0 8 8" refX="1.5" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path class="mk" d="M8 0 L0 4 L8 8 z" /></marker>
+      <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--red)" stroke-width="2.2" /></pattern>
+    </defs>
+  </svg>
+
+  <header class="band gut">
+    <div class="in">
+      <p class="brand">Sipat</p>
+      <h1>Shot sheet</h1>
+      <p class="spec">Phone · window light · 9:16 · TikTok, Reels, Shorts</p>
+      <p class="lede">Every move you'll film, drawn twice: <b>where the phone goes</b> (side view, window on the left) and <b>what lands in the 9:16 frame</b>. Shoot vertical every time. Hold each shot 4–5 s.</p>
+      <nav class="seg" aria-label="Sheet">
+        {TABS.map((t) => <a href={`#${t.id}`} data-tab={t.id}>{t.label}</a>)}
+      </nav>
+    </div>
+  </header>
+
+  <nav class="strip gut" aria-label="Jump to">
+    {Object.entries(STRIPS).map(([view, chips]) => (
+      <div class="in" data-strip={view} hidden={view !== 'products'}>
+        {chips.map((c) => c.pill ? (
+          <button type="button" class="chip pill" data-to={c.id}><span class="dot">{c.pill}</span><span class="nm">&nbsp;</span></button>
+        ) : (
+          <button type="button" class="chip" data-to={c.id} aria-label={`${c.code}: ${c.name}`}><span class="dot">{c.code}</span><span class="nm">{c.nm}</span></button>
+        ))}
+      </div>
+    ))}
+  </nav>
+
+  <main class="gut">
+    <div class="in">
+
+      <!-- ============ PRODUCT VIDEOS ============ -->
+      <div class="view" data-view="products">
+        <div class="resume" data-resume="products" hidden></div>
+
+        <section id="prep" data-spy>
+          <details class="back" id="prepBox">
+            <summary>
+              <h2>Before you press record</h2>
+              <span class="sumr"><span id="prepCount">0 of {prepTotal} ready</span><span class="bar" aria-hidden="true"><i id="prepBar"></i></span><Fragment set:html={ICON.chev} /></span>
+            </summary>
+            <div class="backbody">
+              <div class="count"><span>Tick as you go. It remembers on this device.</span><button type="button" id="prepReset">Clear ticks</button></div>
+              <div class="prep">
+                {PREP.map((g, gi) => (
+                  <div class="grp">
+                    <h3>{g.h}<span>{g.s}</span></h3>
+                    {g.items.map((t, ti) => (
+                      <label class="check" for={`prep-${gi}-${ti}`}><input type="checkbox" id={`prep-${gi}-${ti}`} /><span>{t}</span></label>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <section>
+          <h2 class="opener">The 8 moves, in filming order <small>H hook · R reveal · D detail · U in use · P proof · V verdict</small></h2>
+          <div class="grid">
+            {PRODUCT_MOVES.map((m, i) => <MovePanel move={m} number={String(i + 1)} showCode />)}
+          </div>
+        </section>
+
+        <section id="zones" data-spy>
+          <h2 class="opener soft">Where text and product can't go</h2>
+          <div class="panel zone">
+            <svg viewBox="0 0 90 160" role="img" aria-label="9:16 frame: the app covers the top strip, the bottom 480 px and the right edge; hook text goes in the top third, the product in the middle, a bit low">
+              <rect x="0" y="0" width="90" height="160" rx="6" fill="var(--fbg)" />
+              <rect x="0" y="0" width="90" height="13.3" fill="url(#hatch)" />
+              <rect x="0" y="120" width="90" height="40" fill="url(#hatch)" />
+              <rect x="78.3" y="13.3" width="11.7" height="106.7" fill="url(#hatch)" />
+              <rect x="7" y="17" width="66" height="32" rx="3" class="hook" />
+              <text class="hk" x="40" y="35.5">HOOK TEXT</text>
+              <rect x="22" y="64" width="40" height="44" rx="4" class="prod" />
+              <text class="hk" x="42" y="88.5" style="font-size:6px">PRODUCT</text>
+              <rect x="0" y="0" width="90" height="160" rx="6" fill="none" stroke="var(--ink)" stroke-width="2" />
+            </svg>
+            <ul class="legend">
+              <li><i class="sw no"></i><span><b>Top 160 px</b>The app's tabs</span></li>
+              <li><i class="sw no"></i><span><b>Bottom 480 px</b>Caption, product link, sound</span></li>
+              <li><i class="sw no"></i><span><b>Right 140 px</b>Like, comment, share buttons</span></li>
+              <li><i class="sw hook"></i><span><b>Hook text</b>Lives here, in the top third</span></li>
+              <li><i class="sw prod"></i><span><b>Product</b>Middle of the frame, a bit low</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="beats" data-spy>
+          <h2 class="opener soft">A 15–20 s product video, beat by beat <small>Tap a beat to see its move</small></h2>
+          <div class="panel">
+            <div class="beats">
+              {BEATS.map((b, i) => (
+                <button type="button" class:list={['beat', { first: i === 0 }]} data-to={b.to} disabled={!b.to} aria-label={`${b.c}, ${b.n}${b.to ? ': jump to its move' : ''}`}>
+                  <b>{b.c}</b><strong>{b.n}</strong><em>{b.s}</em><span>{b.d}</span>
+                </button>
+              ))}
+            </div>
+            <p class="pad note"><b>Total: 15–20 s.</b> Beats repeat in a real video: about 7 shots, often two P shots and D as 2 × 4 s. 1.5–3 s per shot, hard cuts. Film each one 4–5 s so you have room to cut.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============ VLOGS + TUTORIALS ============ -->
+      <div class="view" data-view="talk" hidden>
+        <div class="resume" data-resume="talk" hidden></div>
+
+        <section id="styles" data-spy>
+          <details class="back">
+            <summary><h2>Two talking styles that work</h2><span class="sumr"><span>Calm talker + fast selfie</span><Fragment set:html={ICON.chev} /></span></summary>
+            <div class="backbody">
+              <p class="note">Both keep production low and energy high: phone cameras, real rooms, the screen filmed by the phone, and text that does the hook.</p>
+              <div class="grid">
+                {STYLES.map((c) => (
+                  <article class="panel who">
+                    <div>
+                      <h3>{c.n}</h3>
+                      <p class="meta">{c.m}</p>
+                      <p class="gist">{c.g}</p>
+                      <ul class="dots">{c.l.map((x) => <li>{x}</li>)}</ul>
+                    </div>
+                    <div class="frame" aria-hidden="true"><Fragment set:html={c.f} /></div>
+                  </article>
+                ))}
+              </div>
+              <p class="edge-call">
+                <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="9" y="3" width="16" height="28" rx="2" fill="none" stroke="currentColor" stroke-width="2.4" /><rect x="12" y="7" width="10" height="5" fill="currentColor" /><rect x="12" y="14" width="10" height="5" fill="currentColor" opacity=".55" /><rect x="12" y="21" width="10" height="5" fill="currentColor" /></svg>
+                <span>Your edge on top of both: show the thing only you have. Your project, your screen, your corner of the world.</span>
+              </p>
+            </div>
+          </details>
+        </section>
+
+        <section>
+          <h2 class="opener">The talking shots <small>Portrait for everything, tutorials included</small></h2>
+          <p class="note">Mix 2–3 of these per video: a face for the hook, the screen for the proof, a face for the payoff.</p>
+          <div class="grid">
+            {TALK_MOVES.map((m) => <MovePanel move={m} number={m.code} />)}
+          </div>
+        </section>
+
+        <section id="episode" data-spy>
+          <h2 class="opener">A tutorial video, in four parts</h2>
+          <ol class="flow">
+            {FLOW.map((s) => (
+              <li class="step">
+                <h3>{s.h}</h3>
+                <span class="t">{s.t}{s.c.map((id) => <button type="button" class="jump" data-to={id} aria-label={`Jump to ${id.toUpperCase()}`}>{id.toUpperCase()}</button>)}</span>
+                <p>{s.p}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
+
+      <!-- ============ LIGHT + COLOUR ============ -->
+      <div class="view" data-view="look" hidden>
+        <section>
+          <h2 class="opener">Light <small>Seen from above</small></h2>
+          <div class="grid light">
+            {LIGHTS.map((l) => (
+              <article class="panel" id={l.id} data-spy>
+                <header class="ph"><h3>{l.h}<span class="sub">{l.s}</span></h3></header>
+                <div class="lfig"><svg viewBox="0 0 200 120" role="img" aria-label={`Top view of the ${l.h.toLowerCase()} light setup`} set:html={l.svg} /></div>
+                <ul class="rules">
+                  {l.rules.map(([t, no]) => <li class:list={{ dont: no }}><Fragment set:html={no ? ICON.cross : ICON.check} /><span>{t}</span></li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="grade" data-spy>
+          <h2 class="opener">Colour: one look per series</h2>
+          <p class="note">A feed looks "aesthetic" when every video matches. That comes from the same set, the same hour and one grade applied to everything. Shoot neutral; add the grade in your editing app.</p>
+          <div class="grades">
+            {GRADES.map((g) => (
+              <article class="panel grade">
+                <Fragment set:html={g.svg} />
+                <p><b class:list={{ bad: g.no }}>{g.t}</b>{g.d}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="blend" data-spy>
+          <h2 class="opener">Matching clips: blend rules</h2>
+          <div class="panel">
+            <ul class="rules">
+              <li class="dont"><Fragment set:html={ICON.cross} /><span>Never mix window light with the room bulb</span></li>
+              <li><Fragment set:html={ICON.check} /><span>Lock white balance if your phone allows it</span></li>
+              <li class="dont"><Fragment set:html={ICON.cross} /><span>Don't use phone filters; the grade happens in the edit</span></li>
+              <li><Fragment set:html={ICON.check} /><span>Same props and backdrop = same colour family</span></li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <footer>Sipat is a free shot sheet for phone creators, made in the Philippines. <i>Sipat</i> (Tagalog): to aim your eye carefully at something.</footer>
+    </div>
+  </main>
+
+  <script>
+    // Astro bundles this script and runs it in the visitor's browser: tabs, strip, checklist, pause buttons.
+    import '../scripts/sheet.js';
+  </script>
+</Base>
