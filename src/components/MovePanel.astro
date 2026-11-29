@@ -1,0 +1,43 @@
+---
+// One numbered panel for one camera move. The page uses this component 14 times,
+// once per move, so the panel's layout lives in one place.
+import { ICON } from '../data/icons.js';
+import { CODE } from '../data/moves.js';
+
+interface Props {
+  move: any;            // one entry from PRODUCT_MOVES or TALK_MOVES
+  number: string;       // what goes in the black disc: "1", "2"… or "B1"
+  showCode?: boolean;   // product moves show their shot code (H, R, D…)
+}
+const { move: m, number, showCode = false } = Astro.props;
+---
+
+<article class="panel move" id={m.id} data-spy data-name={m.name} data-label={showCode ? `${number} · ${m.name} (${m.code})` : `${m.code} · ${m.name}`}>
+  <header class="ph">
+    <span class="disc">{number}</span>
+    <h3>{m.name}</h3>
+    {showCode && <span class="code">{CODE[m.code]}<b>{m.code}</b></span>}
+  </header>
+  <figure class="fig" title="Tap to pause or play">
+    <figcaption class="flabel">{m.view || 'Side view'}</figcaption>
+    <Fragment set:html={m.side} />
+    <button class="pp" type="button" aria-pressed="false" aria-label={`Pause the drawings for ${m.name}`}>
+      <Fragment set:html={ICON.pause + ICON.play} />
+    </button>
+  </figure>
+  <p class="act">{m.move}</p>
+  <div class="row">
+    <figure class="fr">
+      <div class="frame"><Fragment set:html={m.frame} /></div>
+      <figcaption class="flabel">9:16 frame</figcaption>
+    </figure>
+    <div class="how">
+      <p class="where">{m.where}</p>
+      <p class="why"><b>Why</b> {m.why}</p>
+    </div>
+  </div>
+  <ul class="ok">
+    <li><Fragment set:html={ICON.check} /><span>{m.cap}</span></li>
+    {m.dont && <li class="dont"><Fragment set:html={ICON.cross} /><span>{m.dont}</span></li>}
+  </ul>
+</article>

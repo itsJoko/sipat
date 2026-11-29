@@ -1,0 +1,15 @@
+{
+  "name": "sipat",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sipat: a free phone shot sheet for beginner creators.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "7.4.12"
+  }
+}
