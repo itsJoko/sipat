@@ -1,0 +1,9 @@
+# Things git should NOT save: they're downloaded or generated, so they can be rebuilt any time.
+node_modules/
+dist/
+.astro/
+.vercel/
+.DS_Store
+
+# PRIVATE: Joko's personal shot sheet (account names, home spots, bots). Never commit or upload this.
+reference/
