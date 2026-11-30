@@ -6,7 +6,7 @@ import { CODE } from '../data/moves.js';
 
 interface Props {
   move: any;            // one entry from PRODUCT_MOVES or TALK_MOVES
-  number: string;       // what goes in the black disc: "1", "2"… or "B1"
+  number: string;       // what goes in the yellow disc: "1", "2"… or "B1"
   showCode?: boolean;   // product moves show their shot code (H, R, D…)
 }
 const { move: m, number, showCode = false } = Astro.props;
@@ -34,10 +34,10 @@ const { move: m, number, showCode = false } = Astro.props;
     <div class="how">
       <p class="where">{m.where}</p>
       <p class="why"><b>Why</b> {m.why}</p>
+      <ul class="ok">
+        <li><Fragment set:html={ICON.check} /><span>{m.cap}</span></li>
+        {m.dont && <li class="dont"><Fragment set:html={ICON.cross} /><span>{m.dont}</span></li>}
+      </ul>
     </div>
   </div>
-  <ul class="ok">
-    <li><Fragment set:html={ICON.check} /><span>{m.cap}</span></li>
-    {m.dont && <li class="dont"><Fragment set:html={ICON.cross} /><span>{m.dont}</span></li>}
-  </ul>
 </article>

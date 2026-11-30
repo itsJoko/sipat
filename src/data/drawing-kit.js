@@ -3,7 +3,7 @@
 // The 9:16 frames are 90 x 160. Astro pastes these strings into the page when it builds.
 
 /* ---------- side view parts ---------- */
-export const WIN = '<g class="win"><rect x="44" y="14" width="13" height="80" rx="2"/><path d="M50.5 14V94M44 54H57"/></g><text class="lb" x="43" y="9" style="text-anchor:start">window</text>';
+export const WIN = '<g class="win"><rect x="44" y="14" width="13" height="80" rx="2"/><path d="M50.5 14V94M44 54H57"/></g><text class="lb wl" transform="translate(54 54) rotate(-90)">window</text>';
 export const TABLE = '<path class="tbl" d="M64 112H236"/><path class="rug" d="M100 109H206"/>';
 export const ROOM = WIN + TABLE;
 
