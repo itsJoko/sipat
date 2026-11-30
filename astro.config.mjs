@@ -2,6 +2,6 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  // The address the site will live at once it's on Vercel. Change it if you get a different one.
-  site: 'https://sipat.vercel.app',
+  // The site's live address on Vercel. Change it if you move to another address (e.g. a .com).
+  site: 'https://sipat-omega.vercel.app',
 });
