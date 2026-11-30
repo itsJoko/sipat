@@ -49,18 +49,23 @@ shot-sheet-site/
 ├── tsconfig.json         Settings for code editors (helps them spot mistakes)
 ├── .gitignore            Files git must NOT save (downloads, build output, your private reference/)
 ├── LEARN.md              This file
+├── PRODUCT.md            Who Sipat is for and what must never be on it (the design brief)
+├── DESIGN.md             The look written down: colours, fonts, shapes, rules
+├── .impeccable/          Notes from the design tool (direction, sketches; sketches stay off git)
 ├── public/
-│   └── favicon.svg       The little icon in the browser tab (temporary until the naive logo)
+│   ├── favicon.svg       The little icon in the browser tab (the Sipat logo)
+│   └── fonts/            The two font files, served by the site itself
 ├── src/
 │   ├── pages/index.astro       The home page. Every file in src/pages becomes a page.
 │   ├── layouts/Base.astro      The frame around every page: <head>, title, fonts, styles
 │   ├── components/MovePanel.astro   One numbered move panel, reused for all 14 moves
+│   ├── components/Logo.astro        The Sipat logo as an SVG drawing
 │   ├── data/moves.js           The 8 product moves + 6 talking shots (words + drawings)
 │   ├── data/sheet.js           Checklist, beats, styles, light setups, colour looks
 │   ├── data/drawing-kit.js     Little functions that draw phones, tables, windows, frames
 │   ├── data/icons.js           Tick, cross, play, pause icons
 │   ├── scripts/sheet.js        Runs in the visitor's browser: tabs, strip, checklist, pause
-│   └── styles/global.css       All the styling (the safety-card look)
+│   └── styles/global.css       All the styling (the ballpen-doodle look)
 ├── reference/            PRIVATE. Your personal shot sheet. Ignored by git, never uploaded.
 ├── node_modules/         Downloaded tools (made by npm install; never edit, never commit)
 └── dist/                 The built website (made by npm run build; never edit)
@@ -83,7 +88,7 @@ That one line makes 8 panels. Visitors only ever receive the finished HTML, whic
 ### Common edits
 
 - **Change a move's words:** edit `src/data/moves.js`, save, the browser updates.
-- **Change a colour:** edit the `--blue`, `--red`, `--yel` lines at the top of `src/styles/global.css`.
+- **Change a colour:** edit the `--ink` (ballpen blue), `--red`, `--yel`, `--win` lines at the top of `src/styles/global.css`. Each colour has one job; see DESIGN.md.
 - **Change how every panel is laid out:** edit `src/components/MovePanel.astro`.
 
 ---
@@ -119,6 +124,20 @@ Builds the real site into `dist/`. Vercel runs this same command when you deploy
 6. **Made it general.** Removed: account names, bot names, home spots, your gear, the two creators' names and follower counts, your view numbers, dates. Their lessons stay as "the calm talker" and "the fast selfie".
 7. **Built and checked**: `npm run build` worked, a scan of `dist/` found none of the private words, and the site ran in the browser pane at laptop and phone width (tabs, jump strip, checklist, "last time" note all working).
 8. **Put `reference/` in `.gitignore`** so your private shot sheet can never end up on GitHub.
+
+### The redesign (2026-11-29 to 30), on the branch `feature/naive-redesign`
+
+1. **Product brief first.** `PRODUCT.md` says who Sipat is for (beginner phone creators in the Philippines, phone in hand while filming) and the never-public list. Every design choice is checked against it.
+2. **Picked a look.** Two rounds of sketched options (blackboard, manila paper, zine, sticky note, storyboard…), then your own style (chunky and friendly like your Slip site) made naive, with its **own colours**: one **ballpen blue** ink on white.
+3. **One colour, one job.** Blue = every line and word. Tomato red = the phone and how it moves. Yellow = the product and the hook text. Sky blue = window light.
+4. **Hand-drawn feel, done with code:**
+   - Boxes use **uneven corners** (`border-radius` with four different values), so no box is perfectly regular.
+   - The drawings pass through an SVG **filter** called `wob` (in `index.astro`) that nudges every line a hair off straight. A filter is an effect the browser applies to a drawing, like a photo filter.
+   - A hard shadow under each card, offset down and right, like a sticker.
+5. **Fonts are self-hosted.** `public/fonts/` holds **Gluten** (chunky handwriting, for headings) and **Atkinson Hyperlegible Next** (made to be easy to read, for text). "Self-hosted" = the site serves the font files itself, instead of asking Google for them: faster on mobile data and no tracking.
+6. **New logo**: a phone drawn in pen with an eye on the screen (sipat = to aim your eye). It's code (`Logo.astro`), not a picture, so it's sharp at any size and turns light in dark mode.
+7. **Dark mode** still works: the page turns navy and the ink turns light blue when your phone is in dark mode.
+8. **Checked**: built with no errors, looked at phone and laptop size in light and dark, then a separate reviewer looked at it with fresh eyes.
 
 ---
 
@@ -164,7 +183,6 @@ Buy a domain (Namecheap, Cloudflare, Porkbun…), then in Vercel: Project → Se
 
 ## 7. What's next
 
-- **Naive redesign + logo** (planned): a clean, simple, hand-drawn look, and a naive Sipat logo.
 - **Rename the folder** to `sipat`, with Claude closed (renaming a folder a session is running inside breaks that session):
   ```powershell
   Rename-Item "C:\Business\shot-sheet-site" "sipat"

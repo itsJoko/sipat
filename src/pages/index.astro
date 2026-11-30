@@ -3,15 +3,16 @@
 // Astro runs this top part at build time, turns the data into HTML, and ships plain HTML to visitors.
 import Base from '../layouts/Base.astro';
 import MovePanel from '../components/MovePanel.astro';
+import Logo from '../components/Logo.astro';
 import { PRODUCT_MOVES, TALK_MOVES } from '../data/moves.js';
 import { PREP, BEATS, STYLES, FLOW, LIGHTS, GRADES, STRIPS } from '../data/sheet.js';
 import { ICON } from '../data/icons.js';
 
 const prepTotal = PREP.reduce((n, g) => n + g.items.length, 0);
 const TABS = [
-  { id: 'products', label: 'Product videos' },
-  { id: 'talk', label: 'Vlogs + tutorials' },
-  { id: 'look', label: 'Light + colour' },
+  { id: 'products', label: 'Product videos', short: 'Product' },
+  { id: 'talk', label: 'Vlogs + tutorials', short: 'Vlogs' },
+  { id: 'look', label: 'Light + colour', short: 'Light' },
 ];
 ---
 
@@ -25,18 +26,21 @@ const TABS = [
       <marker id="ah" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path class="mk" d="M0 0 L8 4 L0 8 z" /></marker>
       <marker id="ahk" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path class="mkk" d="M0 0 L8 4 L0 8 z" /></marker>
       <marker id="ahs" viewBox="0 0 8 8" refX="1.5" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path class="mk" d="M8 0 L0 4 L8 8 z" /></marker>
-      <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--red)" stroke-width="2.2" /></pattern>
+      <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--ink)" stroke-width="1.6" /></pattern>
+      <!-- "wobble": nudges every line a hair off straight, so the drawings read as drawn by hand -->
+      <filter id="wob" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="1" seed="7" /><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G" /></filter>
     </defs>
   </svg>
 
-  <header class="band gut">
+  <header class="top gut">
     <div class="in">
-      <p class="brand">Sipat</p>
-      <h1>Shot sheet</h1>
+      <p class="brand"><Logo size={40} /><span>sipat</span></p>
+      <svg class="burst" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M60 6 L68 34 L94 18 L84 46 L114 48 L88 64 L110 86 L80 82 L82 112 L62 90 L44 114 L42 84 L12 92 L32 68 L6 52 L36 46 L24 18 L50 32Z" /></svg>
+      <h1>Every phone move, <span class="u">drawn twice.<svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 9 C25 4 55 4 97 7" /></svg></span></h1>
+      <p class="lede"><b>Where the phone goes</b> (side view, window on the left) and <b>what lands in the 9:16 frame</b>. Shoot vertical every time. Hold each shot 4–5 s.</p>
       <p class="spec">Phone · window light · 9:16 · TikTok, Reels, Shorts</p>
-      <p class="lede">Every move you'll film, drawn twice: <b>where the phone goes</b> (side view, window on the left) and <b>what lands in the 9:16 frame</b>. Shoot vertical every time. Hold each shot 4–5 s.</p>
       <nav class="seg" aria-label="Sheet">
-        {TABS.map((t) => <a href={`#${t.id}`} data-tab={t.id}>{t.label}</a>)}
+        {TABS.map((t) => <a href={`#${t.id}`} data-tab={t.id} aria-label={t.label}><span class="full">{t.label}</span><span class="short" aria-hidden="true">{t.short}</span></a>)}
       </nav>
     </div>
   </header>

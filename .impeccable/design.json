@@ -1,0 +1,453 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T05:59:29.759Z",
+  "title": "Design System: Sipat",
+  "extensions": {
+    "colorMeta": {
+      "ballpen-blue": {
+        "role": "primary",
+        "displayName": "Ballpen Blue",
+        "canonical": "#1f47c4",
+        "tonalRamp": [
+          "#161e37",
+          "#122972",
+          "#1a3ba3",
+          "#214dd3",
+          "#4f73e3",
+          "#849deb",
+          "#b9c7f4",
+          "#edeff8"
+        ]
+      },
+      "faded-ink": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "#4c5a85",
+        "tonalRamp": [
+          "#20232d",
+          "#303954",
+          "#455178",
+          "#59699c",
+          "#7d8bb5",
+          "#a4aecb",
+          "#cbd1e1",
+          "#f0f1f4"
+        ]
+      },
+      "page-white": {
+        "role": "neutral",
+        "displayName": "Page White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "ruled-line": {
+        "role": "neutral",
+        "displayName": "Ruled Line",
+        "canonical": "#d3dcf4",
+        "tonalRamp": [
+          "#182034",
+          "#1b306a",
+          "#264597",
+          "#3159c4",
+          "#5c7dd6",
+          "#8da4e2",
+          "#becbef",
+          "#eef0f7"
+        ]
+      },
+      "blue-wash": {
+        "role": "neutral",
+        "displayName": "Blue Wash",
+        "canonical": "#e9effc",
+        "tonalRamp": [
+          "#152038",
+          "#103075",
+          "#1744a6",
+          "#1d58d7",
+          "#4b7ce7",
+          "#81a4ee",
+          "#b7cbf5",
+          "#ecf0f8"
+        ]
+      },
+      "drawing-paper": {
+        "role": "neutral",
+        "displayName": "Drawing Paper",
+        "canonical": "#f2f6fe",
+        "tonalRamp": [
+          "#13203a",
+          "#092f7b",
+          "#0d43af",
+          "#1157e3",
+          "#427cf0",
+          "#7aa3f5",
+          "#b3cbf9",
+          "#ecf0f9"
+        ]
+      },
+      "sun-yellow": {
+        "role": "secondary",
+        "displayName": "Sun Yellow",
+        "canonical": "#ffd21a",
+        "tonalRamp": [
+          "#3d340f",
+          "#856b00",
+          "#bd9800",
+          "#f5c500",
+          "#ffd733",
+          "#ffe370",
+          "#ffefad",
+          "#faf7eb"
+        ]
+      },
+      "on-yellow-navy": {
+        "role": "secondary",
+        "displayName": "On-Yellow Navy",
+        "canonical": "#1a2a63",
+        "tonalRamp": [
+          "#191f34",
+          "#1c2d69",
+          "#273f95",
+          "#3352c2",
+          "#5d78d5",
+          "#8ea0e1",
+          "#bec9ee",
+          "#eef0f7"
+        ]
+      },
+      "tomato": {
+        "role": "tertiary",
+        "displayName": "Tomato",
+        "canonical": "#ff4a2e",
+        "tonalRamp": [
+          "#3d150f",
+          "#851200",
+          "#bd1900",
+          "#f52100",
+          "#ff4e33",
+          "#ff8370",
+          "#ffb8ad",
+          "#faedeb"
+        ]
+      },
+      "tomato-text": {
+        "role": "tertiary",
+        "displayName": "Tomato Text",
+        "canonical": "#d8321a",
+        "tonalRamp": [
+          "#381914",
+          "#761b0e",
+          "#a82714",
+          "#da331a",
+          "#e95d49",
+          "#f08e80",
+          "#f6beb6",
+          "#f8eeec"
+        ]
+      },
+      "window-sky": {
+        "role": "tertiary",
+        "displayName": "Window Sky",
+        "canonical": "#86c4f0",
+        "tonalRamp": [
+          "#142938",
+          "#0f4b76",
+          "#156ba8",
+          "#1b8bda",
+          "#49a6e9",
+          "#80c1ef",
+          "#b6dcf6",
+          "#ecf3f8"
+        ]
+      },
+      "set-grey-blue": {
+        "role": "neutral",
+        "displayName": "Set Grey-Blue",
+        "canonical": "#b9c6e6",
+        "tonalRamp": [
+          "#1b2231",
+          "#233562",
+          "#324b8b",
+          "#4062b4",
+          "#6985c9",
+          "#96a9d9",
+          "#c3ceea",
+          "#eff1f6"
+        ]
+      },
+      "night-ground": {
+        "role": "neutral",
+        "displayName": "Night Ground (dark mode page)",
+        "canonical": "#0f1736",
+        "tonalRamp": [
+          "#191f33",
+          "#1d2c68",
+          "#293f94",
+          "#3552c0",
+          "#5f77d3",
+          "#8fa0e0",
+          "#bfc9ed",
+          "#eef0f7"
+        ]
+      },
+      "night-card": {
+        "role": "neutral",
+        "displayName": "Night Card (dark mode card)",
+        "canonical": "#16204a",
+        "tonalRamp": [
+          "#1a1f33",
+          "#1e2c66",
+          "#2b3f91",
+          "#3852bd",
+          "#6277d0",
+          "#91a0de",
+          "#c0c9ec",
+          "#eef0f6"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink (dark mode text)",
+        "canonical": "#dce5ff",
+        "tonalRamp": [
+          "#0f1b3d",
+          "#002285",
+          "#0031bd",
+          "#003ff5",
+          "#3367ff",
+          "#7095ff",
+          "#adc2ff",
+          "#ebeffa"
+        ]
+      },
+      "night-edge": {
+        "role": "neutral",
+        "displayName": "Night Edge (dark mode outline and shadow)",
+        "canonical": "#9db6ff",
+        "tonalRamp": [
+          "#0f1b3d",
+          "#002285",
+          "#0030bd",
+          "#003ef5",
+          "#3367ff",
+          "#7095ff",
+          "#adc2ff",
+          "#ebeffa"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The one big headline at the top of the page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section openers; a smaller soft size (22-27px) for secondary sections."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Move names, card titles, checklist groups, the one command under each drawing."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading text, 15-16.5px, notes capped near 66ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tabs, buttons, code names, checklist items."
+      },
+      "drawing-label": {
+        "displayName": "Drawing label",
+        "purpose": "Words written on or beside drawings; 9.5-10px inside SVG."
+      }
+    },
+    "shadows": [
+      {
+        "name": "cut-out-card",
+        "value": "3px 4px 0 var(--shadow)",
+        "purpose": "Hard ink offset shadow on cards, folding boxes, steps and the tab bar. Owner-approved; the only shadow style."
+      },
+      {
+        "name": "pen-circle",
+        "value": "0 0 0 3px var(--ground), 0 0 0 5px var(--edge)",
+        "purpose": "Double ring on the current code circle and the first beat."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.23, 1, .32, 1)",
+        "purpose": "State transitions: hover fills, tab colour, chevron rotate, progress bar."
+      },
+      {
+        "name": "hover-fill",
+        "value": ".15s-.2s",
+        "purpose": "Background-colour changes on hover."
+      },
+      {
+        "name": "drawing-loop",
+        "value": "2.6s-4.4s ease-in-out infinite",
+        "purpose": "Each move drawing loops its phone motion while its card is on screen; paused on tap; off under prefers-reduced-motion."
+      },
+      {
+        "name": "wobble-filter",
+        "value": "feTurbulence fractalNoise baseFrequency .03 + feDisplacementMap scale 4",
+        "purpose": "Static hand-drawn wobble on drawings, starburst, current code circle and first beat."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "short-tabs",
+        "value": "480px"
+      },
+      {
+        "name": "straight-cards",
+        "value": "640px"
+      },
+      {
+        "name": "wide-header",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Small Button",
+      "kind": "button",
+      "refersTo": "button-small",
+      "description": "Pill button for Jump, Resume, Clear ticks.",
+      "html": "<button class=\"ds-btn\">Jump</button>",
+      "css": ".ds-btn{font:700 14px/1 \"Atkinson Hyperlegible Next\",system-ui,sans-serif;border:2px solid var(--edge,#1f47c4);background:var(--card,#fff);color:var(--ink,#1f47c4);border-radius:999px;padding:5px 14px;cursor:pointer;transition:background-color .2s cubic-bezier(.23,1,.32,1)}.ds-btn:hover{background:var(--yel,#ffd21a);color:var(--on-yel,#1a2a63)}.ds-btn:focus-visible{outline:3px solid var(--red,#ff4a2e);outline-offset:3px}"
+    },
+    {
+      "name": "Segmented Tabs",
+      "kind": "nav",
+      "refersTo": "tab-bar",
+      "description": "Pill bar of three section tabs; current tab filled ink.",
+      "html": "<nav class=\"ds-seg\"><a href=\"#\" aria-current=\"page\">Product videos</a><a href=\"#\">Vlogs + tutorials</a><a href=\"#\">Light + colour</a></nav>",
+      "css": ".ds-seg{display:grid;grid-template-columns:repeat(3,1fr);max-width:560px;padding:4px;gap:4px;background:var(--card,#fff);border:2.5px solid var(--edge,#1f47c4);border-radius:999px;box-shadow:3px 4px 0 var(--shadow,#1f47c4)}.ds-seg a{display:grid;place-items:center;text-decoration:none;font:700 14.5px/1.15 \"Atkinson Hyperlegible Next\",system-ui,sans-serif;padding:10px 6px;border-radius:999px;color:var(--ink,#1f47c4);transition:background-color .2s}.ds-seg a:hover{background:var(--wash,#e9effc)}.ds-seg a[aria-current=page]{background:var(--ink,#1f47c4);color:var(--ground,#fff)}.ds-seg a:focus-visible{outline:3px solid var(--red,#ff4a2e);outline-offset:1px}"
+    },
+    {
+      "name": "Shot Code Chip",
+      "kind": "chip",
+      "refersTo": "code-dot",
+      "description": "Hand-drawn circle in the sticky strip; current one yellow, tilted, ringed.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-current=\"true\"><span class=\"ds-dot\">H</span><span class=\"ds-nm\">Hero</span></button><button class=\"ds-chip\"><span class=\"ds-dot\">R</span><span class=\"ds-nm\">Push</span></button></div>",
+      "css": ".ds-chips{display:flex;gap:6px}.ds-chip{display:grid;justify-items:center;gap:4px;background:none;border:0;padding:0;cursor:pointer;min-width:44px}.ds-dot{width:40px;height:40px;border-radius:52% 48% 50% 46%/46% 52% 48% 54%;border:2.2px solid var(--edge,#1f47c4);color:var(--ink,#1f47c4);display:grid;place-items:center;font:800 17px/1 Gluten,\"Comic Sans MS\",sans-serif;padding-top:2px;transition:background-color .2s,transform .3s}.ds-nm{font:600 12px/1 \"Atkinson Hyperlegible Next\",system-ui,sans-serif;color:var(--ink2,#4c5a85)}.ds-chip:hover .ds-dot{background:var(--wash,#e9effc)}.ds-chip[aria-current=true] .ds-dot{background:var(--yel,#ffd21a);color:var(--on-yel,#1a2a63);border-width:2.6px;transform:rotate(-6deg);box-shadow:0 0 0 3px var(--ground,#fff),0 0 0 5px var(--edge,#1f47c4)}.ds-chip[aria-current=true] .ds-nm{color:var(--ink,#1f47c4);font-weight:800}.ds-chip:focus-visible{outline:3px solid var(--red,#ff4a2e);outline-offset:3px;border-radius:8px}"
+    },
+    {
+      "name": "Cut-out Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Hand-cut card with thick ink outline and hard offset shadow.",
+      "html": "<article class=\"ds-card\"><h3>Push-in</h3><p>Start 40 cm away at product height.</p></article>",
+      "css": ".ds-card{background:var(--card,#fff);color:var(--ink,#1f47c4);border:2.5px solid var(--edge,#1f47c4);border-radius:20px 24px 18px 26px/24px 18px 26px 20px;box-shadow:3px 4px 0 var(--shadow,#1f47c4);padding:14px;max-width:360px;rotate:-.5deg}.ds-card h3{margin:0 0 6px;font:800 24px/1.05 Gluten,\"Comic Sans MS\",sans-serif}.ds-card p{margin:0;font:400 16px/1.5 \"Atkinson Hyperlegible Next\",system-ui,sans-serif;color:var(--ink2,#4c5a85)}"
+    },
+    {
+      "name": "Move Header",
+      "kind": "custom",
+      "refersTo": "number-disc",
+      "description": "Yellow number disc, move name and shot-code pill at the top of each move panel.",
+      "html": "<div class=\"ds-ph\"><span class=\"ds-disc\">2</span><h3>Push-in</h3><span class=\"ds-code\">reveal <b>R</b></span></div>",
+      "css": ".ds-ph{display:flex;align-items:center;gap:10px;max-width:420px;color:var(--ink,#1f47c4)}.ds-disc{min-width:40px;height:40px;padding:3px 9px 0;border-radius:52% 48% 50% 46%/46% 52% 48% 54%;background:var(--yel,#ffd21a);color:var(--on-yel,#1a2a63);border:2.2px solid var(--edge,#1f47c4);display:grid;place-items:center;font:800 20px/1 Gluten,\"Comic Sans MS\",sans-serif}.ds-ph h3{margin:0;font:800 24px/1.05 Gluten,\"Comic Sans MS\",sans-serif;padding-top:3px}.ds-code{margin-left:auto;display:flex;align-items:center;gap:6px;font:500 13px/1 \"Atkinson Hyperlegible Next\",system-ui,sans-serif;color:var(--ink2,#4c5a85)}.ds-code b{font:800 14px/1 Gluten,\"Comic Sans MS\",sans-serif;background:var(--wash,#e9effc);color:var(--ink,#1f47c4);padding:6px 10px 4px;border-radius:999px}"
+    },
+    {
+      "name": "Checklist Item",
+      "kind": "input",
+      "refersTo": "checkbox",
+      "description": "Hand-cut checkbox; ticked fills yellow, text struck in tomato.",
+      "html": "<label class=\"ds-check\"><input type=\"checkbox\" checked><span>Lens wiped clean</span></label>",
+      "css": ".ds-check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font:400 15.5px/1.4 \"Atkinson Hyperlegible Next\",system-ui,sans-serif;color:var(--ink,#1f47c4)}.ds-check input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:-1px 0 0;border:2.2px solid var(--edge,#1f47c4);border-radius:6px 8px 5px 9px/8px 5px 9px 6px;background:var(--card,#fff);cursor:pointer;transition:background-color .15s}.ds-check input:hover{background:var(--wash,#e9effc)}.ds-check input:focus-visible{outline:3px solid var(--red,#ff4a2e);outline-offset:3px}.ds-check input:checked{background:var(--yel,#ffd21a)}.ds-check input:checked+span{color:var(--ink2,#4c5a85);text-decoration:line-through 2px var(--red,#ff4a2e)}"
+    },
+    {
+      "name": "Beats",
+      "kind": "custom",
+      "refersTo": "code-dot-current",
+      "description": "Beat boxes; the hook beat is yellow with the pen-circle ring.",
+      "html": "<div class=\"ds-beats\"><button class=\"ds-beat ds-first\"><b>H</b><strong>Hook</strong><span>0-3 s</span></button><button class=\"ds-beat\"><b>R</b><strong>Reveal</strong><span>3-5 s</span></button></div>",
+      "css": ".ds-beats{display:grid;grid-template-columns:repeat(2,120px);gap:8px}.ds-beat{text-align:left;border:2.2px solid var(--edge,#1f47c4);border-radius:12px 15px 11px 16px/15px 11px 16px 12px;background:var(--card,#fff);color:var(--ink,#1f47c4);padding:10px 9px;display:grid;gap:4px;cursor:pointer;transition:background-color .15s,translate .2s}.ds-beat:hover{background:var(--wash,#e9effc);translate:0 -2px}.ds-beat b{font:800 28px/1 Gluten,\"Comic Sans MS\",sans-serif}.ds-beat strong{font:800 16px/1.15 Gluten,\"Comic Sans MS\",sans-serif}.ds-beat span{font:400 15px/1.3 \"Atkinson Hyperlegible Next\",system-ui,sans-serif;color:var(--ink2,#4c5a85)}.ds-first,.ds-first:hover{background:var(--yel,#ffd21a);color:var(--on-yel,#1a2a63);box-shadow:0 0 0 3px var(--ground,#fff),0 0 0 5px var(--edge,#1f47c4)}.ds-first span{color:var(--on-yel,#1a2a63)}.ds-beat:focus-visible{outline:3px solid var(--red,#ff4a2e);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Ballpen Notebook",
+    "overview": "Sipat looks like a page from a school notebook where a friend drew every camera move for you in one blue ballpen. Every line, every word and every outline is the same blue ink on clean white paper. Nothing is perfectly straight or perfectly round: corners are cut a little unevenly, and a small \"wobble\" filter bends the drawings a hair off true, so the page reads as drawn by a hand, not built by a machine. That plainness is the point. A beginner trusts a friend's doodle more than a polished safety card.\n\nThe page is calm and chunky. Cards have a thick ink outline and a small hard shadow, like paper cut-outs lifted off the page. Colour is rare and every colour has one job (see the Colors rules), so when you see red you know \"that's the phone\", and when you see yellow you know \"that's the product, or where you are right now\". The page is read on a phone propped by the set, between takes, so everything is big, high-contrast and quick to scan.\n\nTwo things this world refuses: the \"safety card\" look (solid blue bands, boxed grids of ink cells), and the colour scheme of the owner's other site, Slip (lavender ground, plum ink, lime, lilac).",
+    "keyCharacteristics": [
+      "One ballpen-blue ink for all lines and text, on white.",
+      "Each extra colour has exactly one job: tomato = phone and its motion, sun yellow = product, hook zone and \"you are here\", sky = window light.",
+      "Hand-cut corners: every box has slightly different radii on each corner.",
+      "Thick ink outlines (2.5px) with a hard blue offset shadow (3px right, 4px down) on cards.",
+      "A wobble filter on drawings and on a few hand-drawn marks.",
+      "Gluten (round, bubbly, hand-lettered feel) for headings and numbers; Atkinson Hyperlegible Next for anything you read.",
+      "Dark mode is the same notebook at night: navy paper, light-blue ink."
+    ],
+    "rules": [
+      {
+        "name": "The One Ink Rule",
+        "body": "Every line, word and outline is ballpen blue (or faded ink for quieter text). No black text, no second ink colour. The only exception is inside drawings of real-world things: the short-video caption examples use the white/yellow text with black outline that real captions use, because they are copying the app.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Job Rule",
+        "body": "Each colour has one meaning. Tomato is the phone and its movement. Yellow is the product, the hook zone, or \"where you are\". Sky is window light. If a new element is not one of those things, it is drawn in ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Not-Slip Rule",
+        "body": "Never use Slip's colour scheme: no lavender ground, no plum ink, no lime, no lilac. Sipat has its own identity.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hatched No-Go Rule",
+        "body": "Areas where text or product must not go are shown with ballpen hatching (diagonal ink lines at 45°), not with a red or grey fill. Hatching is something a hand with a pen can draw; it keeps the One Ink Rule.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Hands Rule",
+        "body": "Gluten for names, numbers and anything written on a drawing; Atkinson for anything you read as a sentence. Never set a paragraph in Gluten.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Cut-Out Rule",
+        "body": "One shadow style only: hard, solid ink, 3px by 4px, no blur. Never a soft or coloured glow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Hand-Cut Rule",
+        "body": "No box gets four equal corners. Use the card, box, dot or tick radius tokens, never a plain single radius (pills are the one exception).",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do draw every line, outline and word in ballpen blue (#1f47c4), with faded ink (#4c5a85) for quieter text.",
+      "Do keep tomato (#ff4a2e) for the phone and its motion, sun yellow (#ffd21a) for the product, hook zone and \"you are here\", and sky (#86c4f0) for window light.",
+      "Do put on-yellow navy (#1a2a63) text on anything yellow.",
+      "Do show no-go areas with ballpen hatching at 45°.",
+      "Do use the uneven card, box, dot and tick radii so every shape looks hand-cut.",
+      "Do give cards a 2.5px ink outline and the hard 3px 4px ink shadow.",
+      "Do put the wobble filter on drawings and on the one or two hand-drawn marks that show where you are.",
+      "Do use Gluten for headings, numbers and drawing labels, and Atkinson Hyperlegible Next for sentences.",
+      "Do switch tab labels to one short word under 480px.",
+      "Do keep dark mode as navy paper (#0f1736) with light-blue ink (#dce5ff), same colour jobs."
+    ],
+    "donts": [
+      "Don't use Slip's colour scheme: no lavender ground, plum ink, lime or lilac.",
+      "Don't use the safety-card look: solid blue bands or boxed grids of ink cells.",
+      "Don't use black text or a second ink colour on the page.",
+      "Don't give a colour a second job (no red buttons, no yellow decoration that isn't product, hook or current state).",
+      "Don't use soft, blurry or coloured shadows.",
+      "Don't give a box four equal corners (pills excepted).",
+      "Don't set paragraphs in Gluten, or headings in Atkinson.",
+      "Don't put the wobble filter on body text or card outlines."
+    ]
+  }
+}
