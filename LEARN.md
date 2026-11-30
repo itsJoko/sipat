@@ -135,7 +135,7 @@ Builds the real site into `dist/`. Vercel runs this same command when you deploy
    - The drawings pass through an SVG **filter** called `wob` (in `index.astro`) that nudges every line a hair off straight. A filter is an effect the browser applies to a drawing, like a photo filter.
    - A hard shadow under each card, offset down and right, like a sticker.
 5. **Fonts are self-hosted.** `public/fonts/` holds **Gluten** (chunky handwriting, for headings) and **Atkinson Hyperlegible Next** (made to be easy to read, for text). "Self-hosted" = the site serves the font files itself, instead of asking Google for them: faster on mobile data and no tracking.
-6. **New logo**: a phone drawn in pen with an eye on the screen (sipat = to aim your eye). It's code (`Logo.astro`), not a picture, so it's sharp at any size and turns light in dark mode.
+6. **New logo**: a **Philippine tarsier peeking over a phone**. Tarsiers have huge eyes and watch everything carefully, which is what "sipat" means. Ideas were explored in Canva (your account), then redrawn as code (`Logo.astro`, an SVG), so it stays sharp at any size. Its colours stay the same in dark mode; a white "sticker" edge appears around it there so the blue stays visible on navy.
 7. **Dark mode** still works: the page turns navy and the ink turns light blue when your phone is in dark mode.
 8. **Checked**: built with no errors, looked at phone and laptop size in light and dark, then a separate reviewer looked at it with fresh eyes.
 

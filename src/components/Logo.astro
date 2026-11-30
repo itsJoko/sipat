@@ -1,14 +1,40 @@
 ---
-// The Sipat logo: a phone drawn in ballpen with an eye on its screen ("sipat" = to aim your eye carefully).
-// It's an inline SVG (a drawing written as code), so it stays sharp at any size and follows the colour tokens.
+// The Sipat logo: a Philippine tarsier peeking over a phone.
+// Tarsiers have huge eyes and watch everything carefully, which is what "sipat" means.
+// It's an inline SVG (a drawing written as code), so it stays sharp at any size.
+// Brand colours are fixed (blue, white, yellow, red); in dark mode a white "sticker" edge
+// (the .logo-halo layer) keeps the blue shapes visible on the navy page.
 interface Props { size?: number }
 const { size = 44 } = Astro.props;
 ---
 
-<svg class="logo" width={size} height={size * 1.1} viewBox="0 0 40 44" aria-hidden="true" focusable="false">
-  <path class="logo-body" d="M11.2 4.1 C17.8 2.9 24.2 3.1 30 4.3 C31.7 14.6 31.5 29.8 30.3 40 C23.2 41.2 16.9 41 10.3 40.1 C9 29.4 9.4 14.8 11.2 4.1Z" />
-  <path class="logo-line" d="M17.8 7.8 C19.4 7.5 21.2 7.5 22.8 7.7" />
-  <path class="logo-line" d="M13.4 22.2 C16.2 16.6 24.2 16.4 27 22 C24.1 27.4 16.5 27.6 13.4 22.2Z" />
-  <circle class="logo-eye" cx="20.2" cy="22.1" r="2.9" />
-  <path class="logo-line" d="M16.8 36.2 C18.8 35.9 21.4 35.9 23.6 36.1" />
+<svg class="logo" width={size} height={size} viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+  <g class="logo-halo">
+    <ellipse cx="22" cy="24" rx="11" ry="17" transform="rotate(-24 22 24)" />
+    <ellipse cx="98" cy="24" rx="11" ry="17" transform="rotate(24 98 24)" />
+    <path d="M60 14 C84 14 97 28 97 48 C97 68 82 78 60 78 C38 78 23 68 23 48 C23 28 36 14 60 14Z" />
+    <path d="M28 78 C28 73 31 71 36 71 H84 C89 71 92 73 92 78 V108 C92 113 88 116 82 116 H38 C32 116 28 113 28 108Z" />
+  </g>
+  <ellipse cx="22" cy="24" rx="11" ry="17" transform="rotate(-24 22 24)" fill="#fff" stroke="#1f47c4" stroke-width="4" />
+  <ellipse cx="22" cy="25" rx="5" ry="9" transform="rotate(-24 22 25)" fill="#ffd21a" />
+  <ellipse cx="98" cy="24" rx="11" ry="17" transform="rotate(24 98 24)" fill="#fff" stroke="#1f47c4" stroke-width="4" />
+  <ellipse cx="98" cy="25" rx="5" ry="9" transform="rotate(24 98 25)" fill="#ffd21a" />
+  <path d="M60 14 C84 14 97 28 97 48 C97 68 82 78 60 78 C38 78 23 68 23 48 C23 28 36 14 60 14Z" fill="#fff" stroke="#1f47c4" stroke-width="4" />
+  <circle cx="44" cy="43" r="17" fill="#fff" stroke="#1f47c4" stroke-width="3.6" />
+  <circle cx="76" cy="43" r="17" fill="#fff" stroke="#1f47c4" stroke-width="3.6" />
+  <circle cx="45.5" cy="40" r="10.5" fill="#1f47c4" />
+  <circle cx="77.5" cy="40" r="10.5" fill="#1f47c4" />
+  <circle cx="48.6" cy="37" r="3.2" fill="#fff" />
+  <circle cx="80.6" cy="37" r="3.2" fill="#fff" />
+  <path d="M57.4 61 Q60 64.6 62.6 61" fill="#1f47c4" stroke="#1f47c4" stroke-width="2.4" stroke-linejoin="round" />
+  <ellipse cx="30" cy="62" rx="4.6" ry="3" fill="#ffd21a" />
+  <ellipse cx="90" cy="62" rx="4.6" ry="3" fill="#ffd21a" />
+  <path d="M28 78 C28 73 31 71 36 71 H84 C89 71 92 73 92 78 V108 C92 113 88 116 82 116 H38 C32 116 28 113 28 108Z" fill="#1f47c4" />
+  <circle cx="83" cy="80" r="3.6" fill="#ff4a2e" />
+  <g fill="#fff" stroke="#1f47c4" stroke-width="3">
+    <rect x="34" y="66" width="7" height="15" rx="3.5" />
+    <rect x="42" y="65" width="7" height="16" rx="3.5" />
+    <rect x="71" y="65" width="7" height="16" rx="3.5" />
+    <rect x="79" y="66" width="7" height="15" rx="3.5" />
+  </g>
 </svg>

@@ -143,7 +143,7 @@ One blue ink on white paper, plus three small colour jobs. Think of it as a ball
 - **Sun Yellow** (#ffd21a): the product (the box drawn in each frame), the hook zone in the safe-zone drawing, and "you are here" states: the current code circle, the move number disc, the first beat, ticked checkboxes, the progress bar and the starburst. Text sitting on yellow is always **On-Yellow Navy** (#1a2a63), never the ink blue.
 
 ### Tertiary
-- **Tomato** (#ff4a2e): the phone and its motion only. The phone body in drawings, motion arrows, the light cone, distance marks, the logo's pupil, the headline's hand-drawn underline, "don't" icons and the keyboard focus ring. When tomato is used as text (a "bad" grade title) use **Tomato Text** (#d8321a), which is dark enough to read on white.
+- **Tomato** (#ff4a2e): the phone and its motion only. The phone body in drawings, motion arrows, the light cone, distance marks, the record dot on the logo's phone, the headline's hand-drawn underline, "don't" icons and the keyboard focus ring. When tomato is used as text (a "bad" grade title) use **Tomato Text** (#d8321a), which is dark enough to read on white.
 - **Window Sky** (#86c4f0): window light only, the window drawn on the left of every side view.
 
 ### Neutral
@@ -285,3 +285,7 @@ A full-width yellow strip with a 2.5px ink outline, card radius, tilted −0.4°
 - **Don't** give a box four equal corners (pills excepted).
 - **Don't** set paragraphs in Gluten, or headings in Atkinson.
 - **Don't** put the wobble filter on body text or card outlines.
+
+## Logo
+
+A Philippine tarsier (huge eyes, careful watcher: "sipat") peeking over a ballpen-blue phone, fingers on the phone's top edge, a tomato record dot on the phone. White face and ears with ballpen-blue outlines, sun-yellow inner ears and cheeks. Brand colours are fixed in both themes; in dark mode a white sticker edge (`.logo-halo`) surrounds it. Source: `src/components/Logo.astro`; browser icon: `public/favicon.svg` (same drawing with thicker lines for 16px).
