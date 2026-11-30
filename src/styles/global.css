@@ -62,9 +62,10 @@ b, strong { font-weight: 700; }
 .top .in { position: relative; display: grid; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 8px; font: 800 30px/1 var(--display); letter-spacing: -.01em; }
 .logo { display: block; flex: none; }
-.logo-body { fill: var(--card); stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; }
-.logo-line { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.logo-eye { fill: var(--red); }
+/* the tarsier keeps its brand colours in both themes; the halo is a white sticker edge, shown only in dark mode */
+.logo-halo { fill: none; stroke: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo-halo { fill: #fff; stroke: #fff; stroke-width: 9; stroke-linejoin: round; } }
+:root[data-theme="dark"] .logo-halo { fill: #fff; stroke: #fff; stroke-width: 9; stroke-linejoin: round; }
 .burst { position: absolute; z-index: 0; right: -34px; top: -10px; width: 104px; height: 104px; pointer-events: none; transform: rotate(8deg); }
 .burst path { fill: var(--yel); stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; }
 .burst { filter: url(#wob); }
