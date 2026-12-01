@@ -3,7 +3,7 @@
 // The 9:16 frames are 90 x 160. Astro pastes these strings into the page when it builds.
 
 /* ---------- side view parts ---------- */
-export const WIN = '<g class="win"><rect x="44" y="14" width="13" height="80" rx="2"/><path d="M50.5 14V94M44 54H57"/></g><text class="lb wl" transform="translate(54 54) rotate(-90)">window</text>';
+export const WIN = '<g class="win"><rect x="44" y="14" width="13" height="80" rx="2"/><path d="M50.5 14V94M44 54H57"/></g>';
 export const TABLE = '<path class="tbl" d="M64 112H236"/><path class="rug" d="M100 109H206"/>';
 export const ROOM = WIN + TABLE;
 
@@ -13,7 +13,7 @@ export const P = (x = 136, y = 84, w = 34, h = 28, cls = '') => `<rect class="pr
 // the phone seen edge-on; lens on the side it faces; cone = what the camera sees (rotates with the phone)
 export const PH = (x, y, r, cone = 0, s = 0.42) => {
   const c = cone ? `<path class="cone" d="M3.5 -12 L${3.5 + cone} ${-12 - cone * s} L${3.5 + cone} ${-12 + cone * s} Z"/>` : '';
-  return `<g transform="translate(${x} ${y}) rotate(${r})">${c}<rect class="ph-b" x="-3.5" y="-17" width="7" height="34" rx="2"/><circle class="lens" cx="3.5" cy="-12" r="2.3"/></g>`;
+  return `<g clip-path="url(#floor)"><g transform="translate(${x} ${y}) rotate(${r})">${c}<rect class="ph-b" x="-3.5" y="-17" width="7" height="34" rx="2"/><circle class="lens" cx="3.5" cy="-12" r="2.3"/></g></g>`;
 };
 
 // a dashed "ghost" phone: where the phone started
