@@ -16,10 +16,10 @@ const { move: m, number, showCode = false } = Astro.props;
   <header class="ph">
     <span class="disc">{number}</span>
     <h3>{m.name}</h3>
-    {showCode && <span class="code">{CODE[m.code]}<b>{m.code}</b></span>}
+    {showCode && <span class="code">{CODE[m.code]}</span>}
   </header>
   <figure class="fig" title="Tap to pause or play">
-    <figcaption class="flabel">{m.view || 'Side view'}</figcaption>
+    {m.view && <figcaption class="flabel">{m.view}</figcaption>}
     <Fragment set:html={m.side} />
     <button class="pp" type="button" aria-pressed="false" aria-label={`Pause the drawings for ${m.name}`}>
       <Fragment set:html={ICON.pause + ICON.play} />
@@ -29,7 +29,6 @@ const { move: m, number, showCode = false } = Astro.props;
   <div class="row">
     <figure class="fr">
       <div class="frame"><Fragment set:html={m.frame} /></div>
-      <figcaption class="flabel">9:16 frame</figcaption>
     </figure>
     <div class="how">
       <p class="where">{m.where}</p>
