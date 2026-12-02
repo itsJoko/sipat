@@ -37,12 +37,12 @@ typography:
     fontWeight: 800
     lineHeight: 1.05
   body:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Bricolage Grotesque, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Bricolage Grotesque, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "14.5px"
     fontWeight: 700
     lineHeight: 1.15
@@ -129,7 +129,7 @@ Two things this world refuses: the "safety card" look (solid blue bands, boxed g
 - Hand-cut corners: every box has slightly different radii on each corner.
 - Thick ink outlines (2.5px) with a hard blue offset shadow (3px right, 4px down) on cards.
 - A wobble filter on drawings and on a few hand-drawn marks.
-- Gluten (round, bubbly, hand-lettered feel) for headings and numbers; Atkinson Hyperlegible Next for anything you read.
+- Gluten (round, bubbly, hand-lettered feel) for headings and numbers; Bricolage Grotesque for anything you read.
 - Dark mode is the same notebook at night: navy paper, light-blue ink.
 
 ## Colors
@@ -167,7 +167,7 @@ One blue ink on white paper, plus three small colour jobs. Think of it as a ball
 ## Typography
 
 **Display Font:** Gluten (with Comic Sans MS, then the system sans) — self-hosted, weights 500–900, OFL licence.
-**Body Font:** Atkinson Hyperlegible Next (with the system sans) — self-hosted, weights 400–800, OFL licence. Designed so letters like I, l and 1 never get confused, which helps beginners reading on a phone in daylight.
+**Body Font:** Bricolage Grotesque (with the system sans) — self-hosted, weights 400–800, OFL licence. Designed so letters like I, l and 1 never get confused, which helps beginners reading on a phone in daylight.
 
 **Character:** Gluten is round and bubbly, like neat hand lettering in a notebook; it gives the page its friendly voice. Atkinson is plain and very readable; it does the actual explaining. Gluten shouts the name of the thing, Atkinson tells you how.
 
@@ -187,7 +187,7 @@ One blue ink on white paper, plus three small colour jobs. Think of it as a ball
 
 One centred column, max 1160px wide, with a 16px side gutter (more on phones with a notch, using the safe-area inset). Sections stack top to bottom in filming order with 36px between them; inside a section, 16px gaps.
 
-- **Header:** wordmark, big headline, lede, one spec line, then the pill tab bar (max 560px wide). A yellow starburst sits at the top-right edge, partly off the page on phones.
+- **Header:** sticky; slides away while scrolling down and returns on any scroll up (the code strip rides just under it). Logo + "sipat" left, the three section tabs (Gluten 700) as the pill switch centred, round light/dark switch right. Under 720px the tabs move behind a hamburger button into a small menu that grows from the button (scale .96 to 1, 200ms ease-out; Escape or a tap outside closes it).
 - **Sticky code strip:** a row of shot-code circles that sticks to the top while scrolling, slightly see-through white with a blur behind it and a dashed ruled line underneath. It scrolls sideways if there are too many codes.
 - **Move grid:** cards fill columns of at least 430px, so one column on phones and two or more on desktop, with 22px row and 20px column gaps. On wider screens cards tilt slightly (every first of three −0.5°, every second +0.4°) like paper laid on a desk; below 640px they sit straight.
 - **Inside a move card:** header row (number disc, name, shot code), the side-view drawing, the one command, then a two-column row: the 9:16 frame (108–150px wide) beside the "where / why / do-don't" text.
@@ -272,7 +272,7 @@ A full-width yellow strip with a 2.5px ink outline, card radius, tilted −0.4°
 - **Do** use the uneven card, box, dot and tick radii so every shape looks hand-cut.
 - **Do** give cards a 2.5px ink outline and the hard 3px 4px ink shadow.
 - **Do** put the wobble filter on drawings and on the one or two hand-drawn marks that show where you are.
-- **Do** use Gluten for headings, numbers and drawing labels, and Atkinson Hyperlegible Next for sentences.
+- **Do** use Gluten for headings, numbers and drawing labels, and Bricolage Grotesque for sentences.
 - **Do** switch tab labels to one short word under 480px.
 - **Do** keep dark mode as navy paper (#0f1736) with light-blue ink (#dce5ff), same colour jobs.
 
@@ -289,3 +289,16 @@ A full-width yellow strip with a 2.5px ink outline, card radius, tilted −0.4°
 ## Logo
 
 A Philippine tarsier (huge eyes, careful watcher: "sipat") peeking over a ballpen-blue phone, fingers on the phone's top edge, a tomato record dot on the phone. White face and ears with ballpen-blue outlines, sun-yellow inner ears and cheeks. Brand colours are fixed in both themes; in dark mode a white sticker edge (`.logo-halo`) surrounds it. Source: `src/components/Logo.astro`; browser icon: `public/favicon.svg` (same drawing with thicker lines for 16px).
+
+## Page frame (added 2026-11-30)
+
+- **Header:** sticky; slides away while scrolling down and returns on any scroll up (the code strip rides just under it). Logo + "sipat" left, the three section tabs (Gluten 700) as the pill switch centred, round light/dark switch right. Under 720px the tabs move behind a hamburger button into a small menu that grows from the button (scale .96 to 1, 200ms ease-out; Escape or a tap outside closes it).
+- **Light/dark switch:** follows the phone's setting until tapped, then remembers the choice on the device (`sipat-theme` in localStorage, applied before the page paints so there is no flash).
+- **Hero:** a bold ballpen-blue card (uneven big corners) with a centred white Gluten title ("Every phone move, / drawn twice.") and a yellow hand underline, one Gluten subtitle line, one yellow pill button ("Start with move 1", jumps to the moves), then a big hand-drawn tarsier popping up from the card's bottom edge, holding up a red phone and peeking over it, with wobble-filtered doodle bursts (light rays, sky and yellow arcs, yellow and tomato zigzags, sparkles). The tarsier bobs gently while on screen.
+- **Footer:** a full-width ballpen-blue field (navy in dark mode) with the logo and a huge white "sipat" wordmark, the section links as outlined Gluten pills, and one small line.
+- **Type:** Gluten for display, headings, numbers and labels; Bricolage Grotesque (variable, 200–800, optical sizes) for reading text at 1rem/1.55, buttons and tabs at 650.
+
+- **Labels:** drawings carry no "Side view", "9:16 frame" or "window" labels; a panel names its view only when it is not a side view ("Top view"). Camera cones stop at the table top (`#floor` clip).
+- **Controls:** every button lifts on hover and sinks on press (transform only, off under reduced motion).
+- **Outline:** drawings, frames and card edges use the navy line `--line` / `--edge` #10204f (light mode), the hero's sticker outline; text stays ballpen blue. Section headings end in a small yellow hand-drawn sparkle.
+- **One voice for controls:** every tab, button and pill is set in Gluten 700.

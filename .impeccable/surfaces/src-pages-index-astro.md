@@ -17,7 +17,7 @@ Constraints: keep all content and functions (tabs, code strip, checklist memory,
 
 THESIS: Sipat is a page of school-notebook doodles in one blue ballpen: every move drawn by a friend's hand, wobbly and plain, so a beginner trusts it. Refuses the safety-card look (blue bands, boxed ink grids) and Slip's lavender/plum/lime identity.
 
-OWN-WORLD: Clean white page, one ballpen blue (#1f47c4) for every line, word and outline; tomato red only for the phone and its motion; sun yellow only for the product and hook zone; sky blue only for window light. Gluten heavy for headings and numbers, Atkinson Hyperlegible Next for reading (Geist dropped: overused, and it is Slip's face). Hand-drawn wobbly outlines, rounded cards with a hard blue offset shadow, pill tabs, hand-drawn circles for codes, one hand-drawn starburst.
+OWN-WORLD: Clean white page, one ballpen blue (#1f47c4) for every line, word and outline; tomato red only for the phone and its motion; sun yellow only for the product and hook zone; sky blue only for window light. Gluten heavy for headings and numbers, Bricolage Grotesque for reading (Geist dropped: overused, and it is Slip's face). Hand-drawn wobbly outlines, rounded cards with a hard blue offset shadow, pill tabs, hand-drawn circles for codes, one hand-drawn starburst.
 
 STORY: The reader opens Sipat on a phone, sees the wordmark and the promise, taps a section, finds the move by its code, reads the drawing first, the one command second, and goes back to filming.
 
