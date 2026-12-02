@@ -27,23 +27,82 @@ const TABS = [
       <marker id="ahk" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path class="mkk" d="M0 0 L8 4 L0 8 z" /></marker>
       <marker id="ahs" viewBox="0 0 8 8" refX="1.5" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path class="mk" d="M8 0 L0 4 L8 8 z" /></marker>
       <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--ink)" stroke-width="1.6" /></pattern>
+      <!-- "floor": camera cones stop at the table top (y = 112) instead of passing through it -->
+      <clipPath id="floor" clipPathUnits="userSpaceOnUse"><rect x="-200" y="-200" width="600" height="312" /></clipPath>
       <!-- "wobble": nudges every line a hair off straight, so the drawings read as drawn by hand -->
       <filter id="wob" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="1" seed="7" /><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G" /></filter>
     </defs>
   </svg>
 
-  <header class="top gut">
-    <div class="in">
-      <p class="brand"><Logo size={48} /><span>sipat</span></p>
-      <svg class="burst" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M60 6 L68 34 L94 18 L84 46 L114 48 L88 64 L110 86 L80 82 L82 112 L62 90 L44 114 L42 84 L12 92 L32 68 L6 52 L36 46 L24 18 L50 32Z" /></svg>
-      <h1>Every phone move, <span class="u">drawn twice.<svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 9 C25 4 55 4 97 7" /></svg></span></h1>
-      <p class="lede"><b>Where the phone goes</b> (side view, window on the left) and <b>what lands in the 9:16 frame</b>. Shoot vertical every time. Hold each shot 4–5 s.</p>
-      <p class="spec">Phone · window light · 9:16 · TikTok, Reels, Shorts</p>
-      <nav class="seg" aria-label="Sheet">
+  <header class="site-head gut">
+    <div class="in head-bar">
+      <a class="brand" href="#products" aria-label="Sipat, home"><Logo size={44} /><span>sipat</span></a>
+      <nav class="seg" id="sheetNav" aria-label="Sheet">
         {TABS.map((t) => <a href={`#${t.id}`} data-tab={t.id} aria-label={t.label}><span class="full">{t.label}</span><span class="short" aria-hidden="true">{t.short}</span></a>)}
       </nav>
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheetNav" aria-label="Open menu">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="mb-top" d="M4 7.2 C9 6.6 15 6.8 20 7.2" /><path class="mb-mid" d="M4 12 C9 12.4 15 11.6 20 12" /><path class="mb-bot" d="M4 16.8 C9 17.2 15 16.6 20 16.8" /></svg>
+      </button>
+      <button type="button" class="theme" id="themeBtn" aria-label="Switch to dark mode">
+        <svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4" /><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+        <svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 14.6A8 8 0 0 1 9.4 4.4a8 8 0 1 0 10.2 10.2Z" /></svg>
+      </button>
     </div>
   </header>
+
+  <section class="hero gut" aria-labelledby="heroTitle">
+    <div class="in hero-card">
+      <h1 id="heroTitle">Every phone move,<br class="br-wide" /> <span class="u">drawn twice.<svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 9 C25 4 55 4 97 7" /></svg></span></h1>
+      <p class="lede">Where the phone goes, and what lands in the frame.</p>
+      <button type="button" class="btn" data-to="moves">Start with move 1</button>
+      <div class="hero-art" role="img" aria-label="Sipat's tarsier holds up a red phone and peeks over it, surrounded by doodled sparkles and zigzags.">
+        <svg viewBox="0 0 1000 430" aria-hidden="true" focusable="false">
+          <g class="hb">
+            <path class="hb-ray" d="M500 470 L80 120 L150 60 Z M500 470 L300 0 L400 -10 Z M500 470 L600 -10 L700 0 Z M500 470 L850 60 L920 120 Z M500 470 L1000 330 L1010 420 Z M500 470 L0 330 L-10 420 Z" />
+            <path class="hb-arc" d="M150 470 C150 260 320 128 500 128 C680 128 850 260 850 470" />
+            <path class="hb-arc2" d="M240 470 C240 316 360 218 500 218 C640 218 760 316 760 470" />
+            <path class="hb-zig" d="M96 96 L170 150 L132 166 L214 236" />
+            <path class="hb-zig" d="M904 84 L832 142 L870 158 L790 226" />
+            <path class="hb-zig hb-zig-red" d="M206 300 L244 326 L224 336 L262 368" />
+            <path class="hb-zig hb-zig-red" d="M792 296 L756 322 L776 332 L740 364" />
+            <path class="hb-spark" d="M268 64 C272 82 278 88 296 92 C278 96 272 102 268 120 C264 102 258 96 240 92 C258 88 264 82 268 64Z" />
+            <path class="hb-spark" d="M748 40 C751 54 756 59 770 62 C756 65 751 70 748 84 C745 70 740 65 726 62 C740 59 745 54 748 40Z" />
+            <path class="hb-spark hb-spark-y" d="M664 150 C667 162 671 166 683 169 C671 172 667 176 664 188 C661 176 657 172 645 169 C657 166 661 162 664 150Z" />
+            <path class="hb-spark hb-spark-y" d="M334 176 C337 188 341 192 353 195 C341 198 337 202 334 214 C331 202 327 198 315 195 C327 192 331 188 334 176Z" />
+            <path class="hb-spark" d="M900 270 C902 280 906 284 916 286 C906 288 902 292 900 302 C898 292 894 288 884 286 C894 284 898 280 900 270Z" />
+            <path class="hb-spark" d="M96 280 C98 290 102 294 112 296 C102 298 98 302 96 312 C94 302 90 298 80 296 C90 294 94 290 96 280Z" />
+          </g>
+          <g class="hero-tarsier a-bob anim">
+            <path class="ht-ear" d="M342 70 C380 44 424 92 414 164 C404 210 356 214 336 178 C318 146 314 92 342 70Z" />
+            <path class="ht-inner" d="M356 98 C376 88 396 116 390 154 C384 180 360 182 352 162 C344 142 342 108 356 98Z" />
+            <path class="ht-ear" d="M658 70 C620 44 576 92 586 164 C596 210 644 214 664 178 C682 146 686 92 658 70Z" />
+            <path class="ht-inner" d="M644 98 C624 88 604 116 610 154 C616 180 640 182 648 162 C656 142 658 108 644 98Z" />
+            <path class="ht-body" d="M356 440 C350 372 404 326 500 326 C596 326 650 372 644 440 Z" />
+            <path class="ht-head" d="M500 108 C590 106 636 156 634 224 C632 296 576 336 500 336 C424 336 368 296 366 224 C364 156 410 110 500 108Z" />
+            <circle class="ht-eye" cx="450" cy="202" r="54" />
+            <circle class="ht-eye" cx="552" cy="202" r="54" />
+            <circle class="ht-pupil" cx="455" cy="212" r="33" />
+            <circle class="ht-pupil" cx="557" cy="212" r="33" />
+            <circle class="ht-shine" cx="465" cy="198" r="10" />
+            <circle class="ht-shine" cx="567" cy="198" r="10" />
+            <ellipse class="ht-cheek" cx="394" cy="272" rx="18" ry="11" />
+            <ellipse class="ht-cheek" cx="608" cy="272" rx="18" ry="11" />
+            <g transform="rotate(-5 500 350)">
+              <rect class="ht-phone" x="446" y="262" width="112" height="178" rx="22" />
+              <circle class="ht-lens" cx="530" cy="292" r="13" />
+              <circle class="ht-flash" cx="504" cy="290" r="6" />
+              <rect class="ht-finger" x="428" y="300" width="34" height="20" rx="10" />
+              <rect class="ht-finger" x="426" y="326" width="36" height="20" rx="10" />
+              <rect class="ht-finger" x="430" y="352" width="32" height="20" rx="10" />
+              <rect class="ht-finger" x="542" y="300" width="34" height="20" rx="10" />
+              <rect class="ht-finger" x="542" y="326" width="36" height="20" rx="10" />
+              <rect class="ht-finger" x="542" y="352" width="32" height="20" rx="10" />
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
 
   <nav class="strip gut" aria-label="Jump to">
     {Object.entries(STRIPS).map(([view, chips]) => (
@@ -71,7 +130,7 @@ const TABS = [
               <span class="sumr"><span id="prepCount">0 of {prepTotal} ready</span><span class="bar" aria-hidden="true"><i id="prepBar"></i></span><Fragment set:html={ICON.chev} /></span>
             </summary>
             <div class="backbody">
-              <div class="count"><span>Tick as you go. It remembers on this device.</span><button type="button" id="prepReset">Clear ticks</button></div>
+              <div class="count"><button type="button" id="prepReset">Clear ticks</button></div>
               <div class="prep">
                 {PREP.map((g, gi) => (
                   <div class="grp">
@@ -86,8 +145,8 @@ const TABS = [
           </details>
         </section>
 
-        <section>
-          <h2 class="opener">The 8 moves, in filming order <small>H hook · R reveal · D detail · U in use · P proof · V verdict</small></h2>
+        <section id="moves">
+          <h2 class="opener">The 8 moves, in filming order</h2>
           <div class="grid">
             {PRODUCT_MOVES.map((m, i) => <MovePanel move={m} number={String(i + 1)} showCode />)}
           </div>
@@ -118,7 +177,7 @@ const TABS = [
         </section>
 
         <section id="beats" data-spy>
-          <h2 class="opener soft">A 15–20 s product video, beat by beat <small>Tap a beat to see its move</small></h2>
+          <h2 class="opener soft">A 15–20 s product video, beat by beat</h2>
           <div class="panel">
             <div class="beats">
               {BEATS.map((b, i) => (
@@ -127,7 +186,7 @@ const TABS = [
                 </button>
               ))}
             </div>
-            <p class="pad note"><b>Total: 15–20 s.</b> Beats repeat in a real video: about 7 shots, often two P shots and D as 2 × 4 s. 1.5–3 s per shot, hard cuts. Film each one 4–5 s so you have room to cut.</p>
+            <p class="pad note"><b>About 7 shots, 1.5–3 s each, hard cuts.</b> Film each one 4–5 s so you have room to trim.</p>
           </div>
         </section>
       </div>
@@ -138,9 +197,8 @@ const TABS = [
 
         <section id="styles" data-spy>
           <details class="back">
-            <summary><h2>Two talking styles that work</h2><span class="sumr"><span>Calm talker + fast selfie</span><Fragment set:html={ICON.chev} /></span></summary>
+            <summary><h2>Two talking styles that work</h2><span class="sumr"><Fragment set:html={ICON.chev} /></span></summary>
             <div class="backbody">
-              <p class="note">Both keep production low and energy high: phone cameras, real rooms, the screen filmed by the phone, and text that does the hook.</p>
               <div class="grid">
                 {STYLES.map((c) => (
                   <article class="panel who">
@@ -163,8 +221,8 @@ const TABS = [
         </section>
 
         <section>
-          <h2 class="opener">The talking shots <small>Portrait for everything, tutorials included</small></h2>
-          <p class="note">Mix 2–3 of these per video: a face for the hook, the screen for the proof, a face for the payoff.</p>
+          <h2 class="opener">The talking shots</h2>
+          <p class="note">Mix 2–3 per video: your face for the hook, the screen for the proof, your face for the payoff.</p>
           <div class="grid">
             {TALK_MOVES.map((m) => <MovePanel move={m} number={m.code} />)}
           </div>
@@ -203,7 +261,7 @@ const TABS = [
 
         <section id="grade" data-spy>
           <h2 class="opener">Colour: one look per series</h2>
-          <p class="note">A feed looks "aesthetic" when every video matches. That comes from the same set, the same hour and one grade applied to everything. Shoot neutral; add the grade in your editing app.</p>
+          <p class="note">Same set, same hour, one grade on every video. Shoot neutral, then add the grade in your editing app.</p>
           <div class="grades">
             {GRADES.map((g) => (
               <article class="panel grade">
@@ -227,9 +285,22 @@ const TABS = [
         </section>
       </div>
 
-      <footer>Sipat is a free shot sheet for phone creators, made in the Philippines. <i>Sipat</i> (Tagalog): to aim your eye carefully at something.</footer>
+
     </div>
   </main>
+
+  <footer class="site-foot gut">
+    <div class="in">
+      <div class="foot-top">
+        <a class="foot-brand" href="#products" aria-label="Sipat, back to the top"><Logo size={72} /><span>sipat</span></a>
+      </div>
+      <nav class="foot-nav" aria-label="Sections">
+        {TABS.map((t) => <a href={`#${t.id}`}>{t.label}</a>)}
+      </nav>
+      <p class="foot-small">A free shot sheet for phone creators. Made in the Philippines.</p>
+    </div>
+  </footer>
+
 
   <script>
     // Astro bundles this script and runs it in the visitor's browser: tabs, strip, checklist, pause buttons.
