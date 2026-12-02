@@ -44,9 +44,12 @@ const panelName = (id) => { const el = document.getElementById(id); return el &&
 function go(id) {
   const el = document.getElementById(id);
   if (!el) return;
+  // the target may sit in another tab (e.g. "Start with move 1" pressed while on Vlogs): open that tab first
+  const view = el.closest('[data-view]');
+  if (view && view.hidden) { history.replaceState(null, '', '#' + view.dataset.view); show(); }
   const d = el.querySelector('details');
   if (d) d.open = true;
-  el.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+  requestAnimationFrame(() => el.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' }));
 }
 
 let activeId = null;
@@ -126,7 +129,66 @@ addEventListener('scroll', () => {
 
 // drawings move only while their panel is on screen
 const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('live', e.isIntersecting)), { threshold: 0.3 });
-$$('.panel.move').forEach((p) => io.observe(p));
+$$('.panel.move, .hero-art').forEach((p) => io.observe(p));
 
-addEventListener('hashchange', () => { show(); scrollTo({ top: 0 }); });
+// switching tabs from the header or footer starts you at the top of the page
+addEventListener('hashchange', () => { show(); scrollTo({ top: 0, behavior: 'auto' }); });
+// tapping the tab you're already on (no hash change) also goes back to the top
+$$('.seg a, .foot-nav a, .brand, .foot-brand').forEach((a) => a.addEventListener('click', () => {
+  if (a.getAttribute('href') === location.hash || (a.getAttribute('href') === '#products' && !location.hash)) scrollTo({ top: 0, behavior: 'auto' });
+}));
+
+/* ---------- light / dark switch ----------
+   The page follows the phone's setting until you tap the switch; your choice is then remembered. */
+const themeBtn = $('#themeBtn');
+const darkMQ = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => (document.documentElement.dataset.theme || (darkMQ.matches ? 'dark' : 'light')) === 'dark';
+function paintThemeBtn() {
+  const dark = isDark();
+  themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  themeBtn.setAttribute('aria-pressed', String(dark));
+  const meta = document.querySelector('meta[name="theme-color"]:not([media])');
+  if (meta) meta.content = dark ? '#0f1736' : '#ffffff';
+}
+themeBtn.addEventListener('click', () => {
+  const next = isDark() ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  store.set('sipat-theme', next);
+  paintThemeBtn();
+});
+darkMQ.addEventListener('change', paintThemeBtn);
+paintThemeBtn();
+
+/* ---------- header: hides while you scroll down, comes back when you scroll up ----------
+   --head-h tells the sticky code strip how far below the top to sit. */
+const head = $('.site-head');
+const root = document.documentElement;
+const setHeadH = () => root.style.setProperty('--head-h', `${head.offsetHeight}px`);
+new ResizeObserver(setHeadH).observe(head);
+setHeadH();
+let lastY = scrollY;
+addEventListener('scroll', () => {
+  const y = scrollY;
+  if (y > lastY + 6 && y > head.offsetHeight * 2) { root.classList.add('head-hidden'); closeMenu(); }
+  else if (y < lastY - 6 || y < head.offsetHeight) root.classList.remove('head-hidden');
+  if (Math.abs(y - lastY) > 6) lastY = y;
+}, { passive: true });
+
+/* ---------- phone menu (the three tabs behind the hamburger) ---------- */
+const menuBtn = $('#menuBtn');
+function closeMenu() {
+  if (!root.classList.contains('menu-open')) return;
+  root.classList.remove('menu-open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+  menuBtn.setAttribute('aria-label', 'Open menu');
+}
+menuBtn.addEventListener('click', () => {
+  const open = root.classList.toggle('menu-open');
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  if (open) $('.seg a[aria-current="page"]')?.focus({ preventScroll: true });
+});
+$$('.seg a').forEach((a) => a.addEventListener('click', closeMenu));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { closeMenu(); menuBtn.focus(); } });
+document.addEventListener('click', (e) => { if (!e.target.closest('#sheetNav, #menuBtn')) closeMenu(); });
 show();
