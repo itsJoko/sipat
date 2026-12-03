@@ -327,7 +327,7 @@
       "refersTo": "button-small",
       "description": "Pill button for Jump, Resume, Clear ticks.",
       "html": "<button class=\"ds-btn\">Jump</button>",
-      "css": ".ds-btn{font:700 14px/1 \"Atkinson Hyperlegible Next\",system-ui,sans-serif;border:2px solid var(--edge,#1f47c4);background:var(--card,#fff);color:var(--ink,#1f47c4);border-radius:999px;padding:5px 14px;cursor:pointer;transition:background-color .2s cubic-bezier(.23,1,.32,1)}.ds-btn:hover{background:var(--yel,#ffd21a);color:var(--on-yel,#1a2a63)}.ds-btn:focus-visible{outline:3px solid var(--red,#ff4a2e);outline-offset:3px}"
+      "css": ".ds-btn{font:700 14px/1 \"Bricolage Grotesque\",system-ui,sans-serif;border:2px solid var(--edge,#1f47c4);background:var(--card,#fff);color:var(--ink,#1f47c4);border-radius:999px;padding:5px 14px;cursor:pointer;transition:background-color .2s cubic-bezier(.23,1,.32,1)}.ds-btn:hover{background:var(--yel,#ffd21a);color:var(--on-yel,#1a2a63)}.ds-btn:focus-visible{outline:3px solid var(--red,#ff4a2e);outline-offset:3px}"
     },
     {
       "name": "Segmented Tabs",
@@ -335,7 +335,7 @@
       "refersTo": "tab-bar",
       "description": "Pill bar of three section tabs; current tab filled ink.",
       "html": "<nav class=\"ds-seg\"><a href=\"#\" aria-current=\"page\">Product videos</a><a href=\"#\">Vlogs + tutorials</a><a href=\"#\">Light + colour</a></nav>",
-      "css": ".ds-seg{display:grid;grid-template-columns:repeat(3,1fr);max-width:560px;padding:4px;gap:4px;background:var(--card,#fff);border:2.5px solid var(--edge,#1f47c4);border-radius:999px;box-shadow:3px 4px 0 var(--shadow,#1f47c4)}.ds-seg a{display:grid;place-items:center;text-decoration:none;font:700 14.5px/1.15 \"Atkinson Hyperlegible Next\",system-ui,sans-serif;padding:10px 6px;border-radius:999px;color:var(--ink,#1f47c4);transition:background-color .2s}.ds-seg a:hover{background:var(--wash,#e9effc)}.ds-seg a[aria-current=page]{background:var(--ink,#1f47c4);color:var(--ground,#fff)}.ds-seg a:focus-visible{outline:3px solid var(--red,#ff4a2e);outline-offset:1px}"
+      "css": ".ds-seg{display:grid;grid-template-columns:repeat(3,1fr);max-width:560px;padding:4px;gap:4px;background:var(--card,#fff);border:2.5px solid var(--edge,#1f47c4);border-radius:999px;box-shadow:3px 4px 0 var(--shadow,#1f47c4)}.ds-seg a{display:grid;place-items:center;text-decoration:none;font:700 14.5px/1.15 \"Bricolage Grotesque\",system-ui,sans-serif;padding:10px 6px;border-radius:999px;color:var(--ink,#1f47c4);transition:background-color .2s}.ds-seg a:hover{background:var(--wash,#e9effc)}.ds-seg a[aria-current=page]{background:var(--ink,#1f47c4);color:var(--ground,#fff)}.ds-seg a:focus-visible{outline:3px solid var(--red,#ff4a2e);outline-offset:1px}"
     },
     {
       "name": "Shot Code Chip",
@@ -343,7 +343,7 @@
       "refersTo": "code-dot",
       "description": "Hand-drawn circle in the sticky strip; current one yellow, tilted, ringed.",
       "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-current=\"true\"><span class=\"ds-dot\">H</span><span class=\"ds-nm\">Hero</span></button><button class=\"ds-chip\"><span class=\"ds-dot\">R</span><span class=\"ds-nm\">Push</span></button></div>",
-      "css": ".ds-chips{display:flex;gap:6px}.ds-chip{display:grid;justify-items:center;gap:4px;background:none;border:0;padding:0;cursor:pointer;min-width:44px}.ds-dot{width:40px;height:40px;border-radius:52% 48% 50% 46%/46% 52% 48% 54%;border:2.2px solid var(--edge,#1f47c4);color:var(--ink,#1f47c4);display:grid;place-items:center;font:800 17px/1 Gluten,\"Comic Sans MS\",sans-serif;padding-top:2px;transition:background-color .2s,transform .3s}.ds-nm{font:600 12px/1 \"Atkinson Hyperlegible Next\",system-ui,sans-serif;color:var(--ink2,#4c5a85)}.ds-chip:hover .ds-dot{background:var(--wash,#e9effc)}.ds-chip[aria-current=true] .ds-dot{background:var(--yel,#ffd21a);color:var(--on-yel,#1a2a63);border-width:2.6px;transform:rotate(-6deg);box-shadow:0 0 0 3px var(--ground,#fff),0 0 0 5px var(--edge,#1f47c4)}.ds-chip[aria-current=true] .ds-nm{color:var(--ink,#1f47c4);font-weight:800}.ds-chip:focus-visible{outline:3px solid var(--red,#ff4a2e);outline-offset:3px;border-radius:8px}"
+      "css": ".ds-chips{display:flex;gap:6px}.ds-chip{display:grid;justify-items:center;gap:4px;background:none;border:0;padding:0;cursor:pointer;min-width:44px}.ds-dot{width:40px;height:40px;border-radius:52% 48% 50% 46%/46% 52% 48% 54%;border:2.2px solid var(--edge,#1f47c4);color:var(--ink,#1f47c4);display:grid;place-items:center;font:800 17px/1 Gluten,\"Comic Sans MS\",sans-serif;padding-top:2px;transition:background-color .2s,transform .3s}.ds-nm{font:600 12px/1 \"Bricolage Grotesque\",system-ui,sans-serif;color:var(--ink2,#4c5a85)}.ds-chip:hover .ds-dot{background:var(--wash,#e9effc)}.ds-chip[aria-current=true] .ds-dot{background:var(--yel,#ffd21a);color:var(--on-yel,#1a2a63);border-width:2.6px;transform:rotate(-6deg);box-shadow:0 0 0 3px var(--ground,#fff),0 0 0 5px var(--edge,#1f47c4)}.ds-chip[aria-current=true] .ds-nm{color:var(--ink,#1f47c4);font-weight:800}.ds-chip:focus-visible{outline:3px solid var(--red,#ff4a2e);outline-offset:3px;border-radius:8px}"
     },
     {
       "name": "Cut-out Card",
@@ -351,7 +351,7 @@
       "refersTo": "card",
       "description": "Hand-cut card with thick ink outline and hard offset shadow.",
       "html": "<article class=\"ds-card\"><h3>Push-in</h3><p>Start 40 cm away at product height.</p></article>",
-      "css": ".ds-card{background:var(--card,#fff);color:var(--ink,#1f47c4);border:2.5px solid var(--edge,#1f47c4);border-radius:20px 24px 18px 26px/24px 18px 26px 20px;box-shadow:3px 4px 0 var(--shadow,#1f47c4);padding:14px;max-width:360px;rotate:-.5deg}.ds-card h3{margin:0 0 6px;font:800 24px/1.05 Gluten,\"Comic Sans MS\",sans-serif}.ds-card p{margin:0;font:400 16px/1.5 \"Atkinson Hyperlegible Next\",system-ui,sans-serif;color:var(--ink2,#4c5a85)}"
+      "css": ".ds-card{background:var(--card,#fff);color:var(--ink,#1f47c4);border:2.5px solid var(--edge,#1f47c4);border-radius:20px 24px 18px 26px/24px 18px 26px 20px;box-shadow:3px 4px 0 var(--shadow,#1f47c4);padding:14px;max-width:360px;rotate:-.5deg}.ds-card h3{margin:0 0 6px;font:800 24px/1.05 Gluten,\"Comic Sans MS\",sans-serif}.ds-card p{margin:0;font:400 16px/1.5 \"Bricolage Grotesque\",system-ui,sans-serif;color:var(--ink2,#4c5a85)}"
     },
     {
       "name": "Move Header",
@@ -359,7 +359,7 @@
       "refersTo": "number-disc",
       "description": "Yellow number disc, move name and shot-code pill at the top of each move panel.",
       "html": "<div class=\"ds-ph\"><span class=\"ds-disc\">2</span><h3>Push-in</h3><span class=\"ds-code\">reveal <b>R</b></span></div>",
-      "css": ".ds-ph{display:flex;align-items:center;gap:10px;max-width:420px;color:var(--ink,#1f47c4)}.ds-disc{min-width:40px;height:40px;padding:3px 9px 0;border-radius:52% 48% 50% 46%/46% 52% 48% 54%;background:var(--yel,#ffd21a);color:var(--on-yel,#1a2a63);border:2.2px solid var(--edge,#1f47c4);display:grid;place-items:center;font:800 20px/1 Gluten,\"Comic Sans MS\",sans-serif}.ds-ph h3{margin:0;font:800 24px/1.05 Gluten,\"Comic Sans MS\",sans-serif;padding-top:3px}.ds-code{margin-left:auto;display:flex;align-items:center;gap:6px;font:500 13px/1 \"Atkinson Hyperlegible Next\",system-ui,sans-serif;color:var(--ink2,#4c5a85)}.ds-code b{font:800 14px/1 Gluten,\"Comic Sans MS\",sans-serif;background:var(--wash,#e9effc);color:var(--ink,#1f47c4);padding:6px 10px 4px;border-radius:999px}"
+      "css": ".ds-ph{display:flex;align-items:center;gap:10px;max-width:420px;color:var(--ink,#1f47c4)}.ds-disc{min-width:40px;height:40px;padding:3px 9px 0;border-radius:52% 48% 50% 46%/46% 52% 48% 54%;background:var(--yel,#ffd21a);color:var(--on-yel,#1a2a63);border:2.2px solid var(--edge,#1f47c4);display:grid;place-items:center;font:800 20px/1 Gluten,\"Comic Sans MS\",sans-serif}.ds-ph h3{margin:0;font:800 24px/1.05 Gluten,\"Comic Sans MS\",sans-serif;padding-top:3px}.ds-code{margin-left:auto;display:flex;align-items:center;gap:6px;font:500 13px/1 \"Bricolage Grotesque\",system-ui,sans-serif;color:var(--ink2,#4c5a85)}.ds-code b{font:800 14px/1 Gluten,\"Comic Sans MS\",sans-serif;background:var(--wash,#e9effc);color:var(--ink,#1f47c4);padding:6px 10px 4px;border-radius:999px}"
     },
     {
       "name": "Checklist Item",
@@ -367,7 +367,7 @@
       "refersTo": "checkbox",
       "description": "Hand-cut checkbox; ticked fills yellow, text struck in tomato.",
       "html": "<label class=\"ds-check\"><input type=\"checkbox\" checked><span>Lens wiped clean</span></label>",
-      "css": ".ds-check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font:400 15.5px/1.4 \"Atkinson Hyperlegible Next\",system-ui,sans-serif;color:var(--ink,#1f47c4)}.ds-check input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:-1px 0 0;border:2.2px solid var(--edge,#1f47c4);border-radius:6px 8px 5px 9px/8px 5px 9px 6px;background:var(--card,#fff);cursor:pointer;transition:background-color .15s}.ds-check input:hover{background:var(--wash,#e9effc)}.ds-check input:focus-visible{outline:3px solid var(--red,#ff4a2e);outline-offset:3px}.ds-check input:checked{background:var(--yel,#ffd21a)}.ds-check input:checked+span{color:var(--ink2,#4c5a85);text-decoration:line-through 2px var(--red,#ff4a2e)}"
+      "css": ".ds-check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font:400 15.5px/1.4 \"Bricolage Grotesque\",system-ui,sans-serif;color:var(--ink,#1f47c4)}.ds-check input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:-1px 0 0;border:2.2px solid var(--edge,#1f47c4);border-radius:6px 8px 5px 9px/8px 5px 9px 6px;background:var(--card,#fff);cursor:pointer;transition:background-color .15s}.ds-check input:hover{background:var(--wash,#e9effc)}.ds-check input:focus-visible{outline:3px solid var(--red,#ff4a2e);outline-offset:3px}.ds-check input:checked{background:var(--yel,#ffd21a)}.ds-check input:checked+span{color:var(--ink2,#4c5a85);text-decoration:line-through 2px var(--red,#ff4a2e)}"
     },
     {
       "name": "Beats",
@@ -375,7 +375,7 @@
       "refersTo": "code-dot-current",
       "description": "Beat boxes; the hook beat is yellow with the pen-circle ring.",
       "html": "<div class=\"ds-beats\"><button class=\"ds-beat ds-first\"><b>H</b><strong>Hook</strong><span>0-3 s</span></button><button class=\"ds-beat\"><b>R</b><strong>Reveal</strong><span>3-5 s</span></button></div>",
-      "css": ".ds-beats{display:grid;grid-template-columns:repeat(2,120px);gap:8px}.ds-beat{text-align:left;border:2.2px solid var(--edge,#1f47c4);border-radius:12px 15px 11px 16px/15px 11px 16px 12px;background:var(--card,#fff);color:var(--ink,#1f47c4);padding:10px 9px;display:grid;gap:4px;cursor:pointer;transition:background-color .15s,translate .2s}.ds-beat:hover{background:var(--wash,#e9effc);translate:0 -2px}.ds-beat b{font:800 28px/1 Gluten,\"Comic Sans MS\",sans-serif}.ds-beat strong{font:800 16px/1.15 Gluten,\"Comic Sans MS\",sans-serif}.ds-beat span{font:400 15px/1.3 \"Atkinson Hyperlegible Next\",system-ui,sans-serif;color:var(--ink2,#4c5a85)}.ds-first,.ds-first:hover{background:var(--yel,#ffd21a);color:var(--on-yel,#1a2a63);box-shadow:0 0 0 3px var(--ground,#fff),0 0 0 5px var(--edge,#1f47c4)}.ds-first span{color:var(--on-yel,#1a2a63)}.ds-beat:focus-visible{outline:3px solid var(--red,#ff4a2e);outline-offset:3px}"
+      "css": ".ds-beats{display:grid;grid-template-columns:repeat(2,120px);gap:8px}.ds-beat{text-align:left;border:2.2px solid var(--edge,#1f47c4);border-radius:12px 15px 11px 16px/15px 11px 16px 12px;background:var(--card,#fff);color:var(--ink,#1f47c4);padding:10px 9px;display:grid;gap:4px;cursor:pointer;transition:background-color .15s,translate .2s}.ds-beat:hover{background:var(--wash,#e9effc);translate:0 -2px}.ds-beat b{font:800 28px/1 Gluten,\"Comic Sans MS\",sans-serif}.ds-beat strong{font:800 16px/1.15 Gluten,\"Comic Sans MS\",sans-serif}.ds-beat span{font:400 15px/1.3 \"Bricolage Grotesque\",system-ui,sans-serif;color:var(--ink2,#4c5a85)}.ds-first,.ds-first:hover{background:var(--yel,#ffd21a);color:var(--on-yel,#1a2a63);box-shadow:0 0 0 3px var(--ground,#fff),0 0 0 5px var(--edge,#1f47c4)}.ds-first span{color:var(--on-yel,#1a2a63)}.ds-beat:focus-visible{outline:3px solid var(--red,#ff4a2e);outline-offset:3px}"
     }
   ],
   "narrative": {
@@ -387,7 +387,7 @@
       "Hand-cut corners: every box has slightly different radii on each corner.",
       "Thick ink outlines (2.5px) with a hard blue offset shadow (3px right, 4px down) on cards.",
       "A wobble filter on drawings and on a few hand-drawn marks.",
-      "Gluten (round, bubbly, hand-lettered feel) for headings and numbers; Atkinson Hyperlegible Next for anything you read.",
+      "Gluten (round, bubbly, hand-lettered feel) for headings and numbers; Bricolage Grotesque for anything you read.",
       "Dark mode is the same notebook at night: navy paper, light-blue ink."
     ],
     "rules": [
@@ -435,7 +435,7 @@
       "Do use the uneven card, box, dot and tick radii so every shape looks hand-cut.",
       "Do give cards a 2.5px ink outline and the hard 3px 4px ink shadow.",
       "Do put the wobble filter on drawings and on the one or two hand-drawn marks that show where you are.",
-      "Do use Gluten for headings, numbers and drawing labels, and Atkinson Hyperlegible Next for sentences.",
+      "Do use Gluten for headings, numbers and drawing labels, and Bricolage Grotesque for sentences.",
       "Do switch tab labels to one short word under 480px.",
       "Do keep dark mode as navy paper (#0f1736) with light-blue ink (#dce5ff), same colour jobs."
     ],
